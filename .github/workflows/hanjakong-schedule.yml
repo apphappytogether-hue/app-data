@@ -1,0 +1,37 @@
+name: 한자콩 시험 일정 갱신
+
+on:
+  schedule:
+    - cron: "17 21 * * *"   # 매일 06:17 (한국 시간)
+  workflow_dispatch: {}      # Actions 화면에서 바로 돌리기
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hanjakong-schedule
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      # 어문회 첫 화면 1회 요청. 못 읽으면 실패로 끝나고(메일 알림) 기존 파일은 그대로
+      - name: 일정 읽기
+        run: >
+          python3 -I scripts/hanjakong_schedule.py
+          --out hanjakong/exam_schedule.json
+          --manual hanjakong/exam_schedule_manual.json
+
+      # fetched_at이 매일 바뀌어 매일 커밋됨 → 60일 무활동으로 예약 실행이 꺼지는 것도 막음
+      - name: 바뀐 내용 올리기
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hanjakong/exam_schedule.json
+          git diff --cached --quiet && exit 0
+          git commit -m "한자콩 시험 일정 갱신 $(TZ=Asia/Seoul date +%Y-%m-%d)"
+          git push

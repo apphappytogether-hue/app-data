@@ -1,0 +1,57 @@
+{
+ "source": "https://www.hanja.re.kr/",
+ "regular": [
+  {
+   "round": 112,
+   "apply_from": "2026-01-19",
+   "apply_to": "2026-01-23",
+   "exam": "2026-02-28",
+   "result": "2026-03-27"
+  },
+  {
+   "round": 113,
+   "apply_from": "2026-04-20",
+   "apply_to": "2026-04-24",
+   "exam": "2026-05-23",
+   "result": "2026-06-19"
+  },
+  {
+   "round": 114,
+   "apply_from": "2026-07-13",
+   "apply_to": "2026-07-17",
+   "exam": "2026-08-22",
+   "result": "2026-09-18"
+  },
+  {
+   "round": 115,
+   "apply_from": "2026-10-19",
+   "apply_to": "2026-10-23",
+   "exam": "2026-11-21",
+   "result": "2026-12-18"
+  }
+ ],
+ "occasional": [
+  {
+   "round": 21,
+   "apply_from": "2026-12-07",
+   "apply_to": "2026-12-11",
+   "exam": "2026-12-19",
+   "time": "11:00",
+   "result": "2027-01-15"
+  },
+  {
+   "round": 22,
+   "apply_from": "2026-12-07",
+   "apply_to": "2026-12-11",
+   "exam": "2026-12-19",
+   "time": "14:00",
+   "result": "2027-01-15"
+  }
+ ],
+ "popup_images": [
+  "https://www.hanja.re.kr/data/public/files/COM_POPUP_NOTICE/20261126/104937569_00793e12-a475-4e49-a6d2-c4ef9bac04d2.jpg"
+ ],
+ "regular_year": 2026,
+ "fetched_at": "2026-12-19T10:51+09:00",
+ "ok": true
+}
