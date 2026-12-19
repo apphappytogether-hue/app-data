@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>💌 답정너 도전장이 도착했어!</title>
+<!-- 카톡·문자 링크 미리보기 (주소의 # 뒤는 서버로 안 가므로 미리보기는 모두 같은 그림) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="💌 답정너 도전장이 도착했어!">
+<meta property="og:description" content="친구 마음은 어느 쪽일까? 맞혀 보고, 손끝으로 겨뤄 봐">
+<meta property="og:url" content="https://apphappytogether-hue.github.io/app-data/dab/">
+<meta property="og:image" content="https://apphappytogether-hue.github.io/app-data/dab/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFE3D6">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --peach:#FFE3D6;--lilac:#E8DDFF;--ink:#3A2E4F;--muted:#75688F;
+  --jelly:#FF5C8A;--jelly-d:#D93E6C;--lilac-d:#D8CCF2;--stamp:#FFD23F;--stamp-d:#E0A800;
+  --purple:#9B7BFF;--purple-d:#6E55D9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;overflow-x:hidden}
+body{
+  font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  color:var(--ink);background:linear-gradient(170deg,var(--peach) 0%,var(--lilac) 100%) fixed;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+}
+.wrap{max-width:420px;margin:0 auto;padding:22px 20px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
+.top{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;color:var(--muted)}
+.top img{width:26px;height:26px}
+.card{background:rgba(255,255,255,.78);border-radius:26px;padding:22px 20px;box-shadow:0 6px 0 var(--lilac-d);position:relative}
+.center{text-align:center}
+.eyebrow{font-size:13px;font-weight:700;color:var(--jelly)}
+h1{font-size:24px;line-height:1.3;font-weight:900;letter-spacing:-.02em}
+h2{font-size:19px;line-height:1.35;font-weight:800;letter-spacing:-.01em}
+.sub{font-size:14px;color:var(--muted);line-height:1.5;word-break:keep-all}
+.q{display:inline-block;background:#fff;border-radius:16px;padding:10px 16px;font-size:18px;font-weight:800;box-shadow:0 4px 0 var(--lilac-d);margin-top:10px;word-break:keep-all}
+
+/* 봉투 + 캐릭터 */
+.hero{position:relative;height:210px;display:flex;align-items:flex-end;justify-content:center}
+.hero .mascot{width:170px;position:relative;z-index:2;animation:pop .7s cubic-bezier(.3,1.6,.5,1) both}
+.letter{position:absolute;right:calc(50% - 150px);top:18px;z-index:3;width:84px;height:60px;border-radius:10px;background:#fff;box-shadow:0 5px 0 var(--lilac-d);transform:rotate(12deg);animation:float 2.4s ease-in-out infinite}
+.letter:before{content:"";position:absolute;left:0;right:0;top:0;height:34px;background:linear-gradient(to bottom right,transparent 49%,#F3EBFF 50%) left/50% 100% no-repeat,linear-gradient(to bottom left,transparent 49%,#F3EBFF 50%) right/50% 100% no-repeat;border-radius:10px 10px 0 0}
+.letter:after{content:"♥";position:absolute;left:50%;top:22px;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:var(--jelly);color:#fff;font-size:13px;line-height:24px;text-align:center;box-shadow:0 2px 0 var(--jelly-d)}
+.qmark{position:absolute;left:calc(50% + 50px);top:6px;z-index:3;width:64px;height:64px;border-radius:50%;background:var(--stamp);box-shadow:0 5px 0 var(--stamp-d);font-size:38px;font-weight:900;line-height:64px;text-align:center;transform:rotate(-12deg);animation:slam .55s .2s cubic-bezier(.3,1.5,.5,1) both}
+.mascot.think{width:150px;animation:pop .7s cubic-bezier(.3,1.6,.5,1) both,tilt 2.2s .8s ease-in-out infinite}
+@keyframes tilt{0%,100%{transform:rotate(0)}50%{transform:rotate(-6deg)}}
+.bubble{position:absolute;left:calc(50% - 160px);top:24px;z-index:3;background:#fff;border-radius:16px;padding:9px 13px;font-size:13px;font-weight:800;box-shadow:0 4px 0 var(--lilac-d);animation:pop .6s .3s cubic-bezier(.3,1.6,.5,1) both;max-width:150px;word-break:keep-all}
+.bubble:after{content:"";position:absolute;right:18px;bottom:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+
+/* 버튼 */
+.btn{display:block;width:100%;border:0;border-radius:20px;padding:17px 16px;font:inherit;font-size:17px;font-weight:800;text-align:center;text-decoration:none;cursor:pointer;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px)}
+.btn.primary{background:var(--jelly);color:#fff;box-shadow:0 6px 0 var(--jelly-d)}
+.btn.primary:active{box-shadow:0 2px 0 var(--jelly-d)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 6px 0 var(--lilac-d)}
+.btn.ghost:active{box-shadow:0 2px 0 var(--lilac-d)}
+.btn small{display:block;font-size:12px;font-weight:600;opacity:.8;margin-top:3px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.pick{display:flex;gap:12px}
+.pick.big .btn{padding:30px 10px;font-size:21px}
+.pick .btn{flex:1;font-size:18px;padding:22px 10px;word-break:keep-all}
+.pick .btn .ab{display:block;font-size:13px;color:var(--jelly);margin-bottom:4px}
+.pick .btn.on{background:var(--jelly);color:#fff;box-shadow:0 6px 0 var(--jelly-d)}
+.pick .btn.on .ab{color:#fff}
+
+/* 공개 */
+.stamp{position:absolute;right:4px;top:-30px;width:86px;height:86px;border-radius:50%;background:var(--stamp);box-shadow:0 5px 0 var(--stamp-d);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:17px;line-height:1.1;transform:rotate(-14deg);animation:slam .55s .25s cubic-bezier(.3,1.5,.5,1) both}
+.stamp.no{background:#fff;color:var(--muted);box-shadow:0 5px 0 var(--lilac-d)}
+.pct{font-size:64px;font-weight:900;line-height:1;color:var(--jelly);letter-spacing:-.03em}
+.pct span{font-size:30px}
+.bar{height:14px;border-radius:99px;background:#fff;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--jelly);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.bar.lilac i{background:var(--purple)}
+.legend{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted);margin-top:6px}
+
+/* 둘 결과 */
+.duo{display:flex;align-items:flex-start;justify-content:center;gap:4px;margin-top:6px}
+.duo .p{flex:1;text-align:center}
+.duo .p img{width:118px;animation:pop .7s cubic-bezier(.3,1.6,.5,1) both}
+.duo .p.b img{filter:hue-rotate(285deg) saturate(.7) brightness(1.12);animation-delay:.15s;transform:scaleX(-1)}
+.duo .p.win img{animation:pop .7s cubic-bezier(.3,1.6,.5,1) both,bob 1.6s .8s ease-in-out infinite}
+.duo .vs{font-weight:900;font-size:20px;color:var(--muted);padding-top:96px}
+.duo .name{font-weight:800;font-size:15px;margin-top:2px}
+.duo .side{font-size:13px;color:var(--muted);margin-top:2px;word-break:keep-all}
+.duo .num{font-size:34px;font-weight:900;line-height:1.1;color:var(--jelly)}
+.duo .p.b .num{color:var(--purple-d)}
+.crown{font-size:22px;height:26px}
+.verdict{background:var(--stamp);border-radius:20px;padding:14px;text-align:center;box-shadow:0 5px 0 var(--stamp-d);font-weight:900;font-size:19px;line-height:1.35;word-break:keep-all;animation:slam2 .55s .6s cubic-bezier(.3,1.5,.5,1) both}
+.verdict small{display:block;font-size:13px;font-weight:700;margin-top:4px;opacity:.75}
+
+.note{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6;opacity:.85}
+.hide{display:none !important}
+.fade{animation:fadeup .45s ease both}
+.toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;font-size:14px;font-weight:700;padding:11px 18px;border-radius:99px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:.94}
+
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.duo .p.b img{animation-name:popflip}
+@keyframes popflip{from{transform:scaleX(-1) scale(.4);opacity:0}to{transform:scaleX(-1) scale(1);opacity:1}}
+@keyframes slam{from{transform:rotate(-14deg) scale(1.9);opacity:0}to{transform:rotate(-14deg) scale(1);opacity:1}}
+@keyframes slam2{from{transform:scale(1.6);opacity:0}to{transform:scale(1);opacity:1}}
+.name-in{width:100%;margin-top:12px;border:0;border-radius:14px;padding:12px 14px;font:inherit;font-size:15px;text-align:center;background:#fff;box-shadow:0 4px 0 var(--lilac-d);color:var(--ink)}
+.name-in:focus{outline:2px solid var(--jelly)}
+@keyframes float{0%,100%{transform:rotate(12deg) translateY(0)}50%{transform:rotate(8deg) translateY(-8px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+html.still *{animation:none !important;transition:none !important}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><img src="mascot.png" alt="">답정너</div>
+
+  <!-- ① 도전장 도착 -->
+  <section id="s-invite" class="stack hide">
+    <div class="hero">
+      <div class="bubble" id="inv-bubble"></div>
+      <img class="mascot" src="mascot.png" alt="하트 캐릭터">
+      <div class="letter" aria-hidden="true"></div>
+    </div>
+    <div class="card center">
+      <div class="eyebrow">💌 답정너 도전장</div>
+      <h1 id="inv-title"></h1>
+      <div class="q" id="inv-q"></div>
+      <p class="sub" style="margin-top:14px" id="inv-desc"></p>
+    </div>
+    <a class="btn primary" id="btn-app">📲 나도 재고 같이 공개하기<small>답정너 앱에서 손끝으로 · 안드로이드</small></a>
+    <button class="btn ghost" id="btn-guess">🤔 앱 없이 마음 맞히기<small>아이폰도 OK · 맞히면 바로 정답 공개</small></button>
+  </section>
+
+  <!-- ② 맞히기 -->
+  <section id="s-guess" class="stack hide">
+    <div class="hero" style="height:190px">
+      <div class="qmark" aria-hidden="true">?</div>
+      <img class="mascot think" src="mascot.png" alt="하트 캐릭터">
+    </div>
+    <div class="card center fade">
+      <div class="eyebrow">맞혀 봐!</div>
+      <h2 id="g-title"></h2>
+      <p class="sub" style="margin-top:6px" id="g-q"></p>
+    </div>
+    <div class="pick big" id="g-pick"></div>
+  </section>
+
+  <!-- ③ 정답 공개 + 내 답 고르기 -->
+  <section id="s-reveal" class="stack hide">
+    <div class="card center fade" style="margin-top:14px">
+      <div class="stamp" id="r-stamp"></div>
+      <div class="eyebrow" id="r-eyebrow"></div>
+      <h2 id="r-side" style="margin-top:6px"></h2>
+      <div class="pct" style="margin-top:10px"><b id="r-num">50</b><span>%</span></div>
+      <p class="sub">기울어 있었어</p>
+      <div class="bar"><i id="r-bar"></i></div>
+      <div class="legend"><span id="r-la"></span><span id="r-lb"></span></div>
+    </div>
+    <div class="card center fade" style="animation-delay:.5s">
+      <h2>그럼 너는 어느 쪽이야?</h2>
+      <p class="sub" style="margin-top:4px" id="r-askdesc"></p>
+      <input class="name-in" id="r-name" maxlength="10" placeholder="내 이름 (안 써도 돼)" autocomplete="off">
+      <div class="pick" style="margin-top:14px" id="r-pick"></div>
+    </div>
+    <a class="btn ghost fade" style="animation-delay:.7s" id="btn-app2">📲 고르지 말고 손끝으로 재 보기<small>답정너 앱 · 안드로이드</small></a>
+  </section>
+
+  <!-- ④ 둘 결과 -->
+  <section id="s-duo" class="stack hide">
+    <div class="card center fade">
+      <div class="eyebrow">💞 둘의 답정너 결과</div>
+      <h2 id="d-q" style="margin-top:4px"></h2>
+      <div class="duo">
+        <div class="p a" id="d-a"><div class="crown"></div><img src="mascot.png" alt=""><div class="name"></div><div class="num"></div><div class="side"></div></div>
+        <div class="vs">VS</div>
+        <div class="p b" id="d-b"><div class="crown"></div><img src="mascot.png" alt=""><div class="name"></div><div class="num"></div><div class="side"></div></div>
+      </div>
+    </div>
+    <div class="verdict" id="d-verdict"></div>
+    <button class="btn primary" id="btn-reply">💌 결과 돌려보내기</button>
+    <a class="btn ghost" id="btn-app3">🎯 우리도 새 고민으로 겨뤄 보기<small>답정너 앱 · 안드로이드</small></a>
+  </section>
+
+  <!-- ⓪ 그냥 들어온 경우 -->
+  <section id="s-home" class="stack hide">
+    <div class="hero"><img class="mascot" src="mascot.png" alt="하트 캐릭터"></div>
+    <div class="card center">
+      <h1>너 이미 마음 정했잖아</h1>
+      <p class="sub" style="margin-top:8px">살까 말까, 연락할까 말까.<br>손끝 두근 반응으로 마음 기울기를 재미로 보여주는 앱이에요.<br>친구에게 도전장을 보내 누가 더 원하는지 겨뤄 봐요.</p>
+    </div>
+    <a class="btn primary" id="btn-store">답정너 받기<small>안드로이드</small></a>
+  </section>
+
+  <p class="note">답정너는 재미로 보는 테스트예요. 의료기기가 아니며 건강 상태나 실제 속마음을 알려주지 않아요.<br>도전장 내용은 링크 주소 안에만 담기고 어디에도 저장되지 않아요.</p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  const PKG='com.apphappytogether.dabjeongneo';
+  const STORE='https://play.google.com/store/apps/details?id='+PKG;
+  const $=id=>document.getElementById(id);
+  const show=id=>{['s-invite','s-guess','s-reveal','s-duo','s-home'].forEach(s=>$(s).classList.toggle('hide',s!==id));window.scrollTo(0,0)};
+  // 캡처용: &still=1 이면 움직임 없이 마지막 모습
+  const STILL=/[#&]still=1/.test(location.hash); if(STILL) document.documentElement.classList.add('still');
+  const isAndroid=/Android/i.test(navigator.userAgent);
+
+  // ── 주소 # 뒤의 도전장 읽기/쓰기 (base64url JSON) ──
+  function enc(o){const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.forEach(c=>s+=String.fromCharCode(c));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+  function dec(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const bin=atob(s);return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))))}
+  // 이름 부르기: 받침 있으면 '지은이', 없으면 '민수' → 뒤에 가/는/를/의를 그냥 붙이면 자연스러움
+  function call(n){const c=n.charCodeAt(n.length-1);if(c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)return n+'이';return n}
+  const clip=(t,n)=>String(t==null?'':t).slice(0,n);
+  function readData(){
+    const m=location.hash.match(/[#&]d=([A-Za-z0-9_-]+)/);
+    if(!m) return null;
+    try{
+      const o=dec(m[1]);
+      const d={n:clip(o.n||'친구',10),q:clip(o.q,40),o:[clip(o.o&&o.o[0],20),clip(o.o&&o.o[1],20)],w:o.w===1?1:0,p:Math.max(50,Math.min(99,o.p|0))};
+      if(!d.o[0]||!d.o[1]) return null;
+      if(o.n2!=null){d.n2=clip(o.n2||'나',10);d.w2=o.w2===1?1:0;d.p2=o.p2==null?null:Math.max(50,Math.min(99,o.p2|0))}
+      return d;
+    }catch(e){return null}
+  }
+  const raw=(location.hash.match(/[#&]d=([A-Za-z0-9_-]+)/)||[])[1]||'';
+  const D=readData();
+
+  function appLink(){
+    if(!isAndroid) return null;
+    return 'intent://challenge?d='+raw+'#Intent;scheme=dabjeongneo;package='+PKG+';S.browser_fallback_url='+encodeURIComponent(STORE)+';end';
+  }
+  function wireApp(el){
+    const l=appLink();
+    if(l){el.href=l}
+    else{el.addEventListener('click',e=>{e.preventDefault();toast('답정너 앱은 지금 안드로이드에서만 돼요 🙏')})}
+  }
+  function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('show'),2200)}
+
+  function pickButtons(container,onPick){
+    container.innerHTML='';
+    D.o.forEach((opt,i)=>{
+      const b=document.createElement('button');b.className='btn ghost';
+      const ab=document.createElement('span');ab.className='ab';ab.textContent=i?'B':'A';
+      b.appendChild(ab);b.appendChild(document.createTextNode(opt));
+      b.addEventListener('click',()=>{container.querySelectorAll('.btn').forEach(x=>x.classList.remove('on'));b.classList.add('on');setTimeout(()=>onPick(i),260)});
+      container.appendChild(b);
+    });
+  }
+  function countUp(el,to,ms){if(STILL){el.textContent=to;return}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/ms);el.textContent=Math.round(50+(to-50)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}
+
+  // ── 화면 ──
+  function invite(){
+    $('inv-bubble').textContent=call(D.n)+'가 고민 중이래';
+    $('inv-title').textContent=D.n+'의 마음은 어느 쪽일까?';
+    $('inv-q').textContent=D.q||(D.o[0]+' vs '+D.o[1]);
+    $('inv-desc').textContent=call(D.n)+'는 이미 손끝으로 재고, 결과를 숨겨 뒀어. 맞혀 보거나, 너도 재서 동시에 공개해 봐!';
+    wireApp($('btn-app'));
+    $('btn-guess').onclick=guess;
+    show('s-invite');
+  }
+  function guess(){
+    $('g-title').textContent=call(D.n)+'는 어느 쪽으로 기울었을까?';
+    $('g-q').textContent=D.q||'';
+    pickButtons($('g-pick'),reveal);
+    show('s-guess');
+  }
+  function reveal(gi){
+    const ok=gi===D.w, win=D.o[D.w], lose=D.o[1-D.w];
+    const st=$('r-stamp');st.textContent=ok?'정답!':'땡!';st.classList.toggle('no',!ok);
+    $('r-eyebrow').textContent=ok?'역시 '+call(D.n)+'를 잘 아는구나':'아깝다! '+call(D.n)+'의 마음은';
+    $('r-side').textContent='‘'+win+'’ 쪽으로';
+    $('r-la').textContent=win+' '+D.p+'%';$('r-lb').textContent=lose+' '+(100-D.p)+'%';
+    $('r-askdesc').textContent='골라서 '+call(D.n)+'에게 돌려보내면 둘 결과 카드가 완성돼요';
+    pickButtons($('r-pick'),mine=>{D.n2=($('r-name').value||'').trim().slice(0,10)||'친구';D.w2=mine;D.p2=null;history.replaceState(null,'','#d='+enc(D));duo()});
+    wireApp($('btn-app2'));
+    show('s-reveal');
+    if(STILL){$('r-bar').style.width=D.p+'%';$('r-num').textContent=D.p}else requestAnimationFrame(()=>{$('r-bar').style.width='0';setTimeout(()=>{$('r-bar').style.width=D.p+'%';countUp($('r-num'),D.p,1100)},350)});
+  }
+  function duo(){
+    $('d-q').textContent=D.q||(D.o[0]+' vs '+D.o[1]);
+    const A={n:D.n,w:D.w,p:D.p}, B={n:D.n2,w:D.w2,p:D.p2};
+    let winner=null, line='', small='';
+    if(A.w===B.w){
+      line='찰떡 답정너! 둘 다 ‘'+D.o[A.w]+'’'; small='고민 끝, 바로 가자 🎉';
+    }else if(B.p==null){
+      if(A.p>=75){winner=A;line='‘'+D.o[A.w]+'’ 승!';small=call(A.n)+'는 '+A.p+'%나 기울었어. 이번엔 양보해 주기 🍀'}
+      else{line='의견이 갈렸네!';small=call(B.n)+'도 손끝으로 재면 승부가 나요'}
+    }else if(A.p<60&&B.p<60){
+      line='둘 다 아무거나네'; small='가위바위보로 정하자 ✊';
+    }else{
+      winner=A.p>=B.p?A:B; const loser=winner===A?B:A;
+      line='‘'+D.o[winner.w]+'’ 승! '+call(winner.n)+'가 더 간절했어'; small=call(loser.n)+'에게 양보 도장 쾅 🍀';
+    }
+    [['d-a',A],['d-b',B]].forEach(([id,P])=>{
+      const el=$(id);
+      el.querySelector('.name').textContent=P.n;
+      el.querySelector('.num').textContent=P.p==null?'직접 고름':P.p+'%';
+      el.querySelector('.num').style.fontSize=P.p==null?'18px':'';
+      el.querySelector('.side').textContent='‘'+D.o[P.w]+'’ 쪽';
+      el.classList.toggle('win',winner===P);
+      el.querySelector('.crown').textContent=(winner===P||(winner==null&&A.w===B.w))?'👑':'';
+    });
+    $('d-verdict').innerHTML='';$('d-verdict').appendChild(document.createTextNode(line));
+    const sm=document.createElement('small');sm.textContent=small;$('d-verdict').appendChild(sm);
+    $('btn-reply').onclick=async()=>{
+      const url=location.href.split('#')[0]+'#d='+enc(D);
+      const text='💞 '+D.n+' vs '+D.n2+' 답정너 결과 도착!\n「'+(D.q||D.o.join(' vs '))+'」\n👉 '+url;
+      if(navigator.share){try{await navigator.share({text});return}catch(e){if(e.name==='AbortError')return}}
+      try{await navigator.clipboard.writeText(text);toast('복사했어요! 카톡에 붙여 넣어 보내 줘')}catch(e){prompt('복사해서 보내 줘',text)}
+    };
+    wireApp($('btn-app3'));
+    show('s-duo');
+  }
+
+  if(!D){ $('btn-store').href=STORE; show('s-home'); }
+  else if(D.n2!=null){ duo(); }
+  else{
+    // 시험·캡처용: #d=...&s=guess / &s=reveal&g=0
+    const st=(location.hash.match(/[#&]s=(\w+)/)||[])[1], g=(location.hash.match(/[#&]g=([01])/)||[])[1];
+    if(st==='guess') guess(); else if(st==='reveal') reveal(g==='1'?1:0); else invite();
+  }
+})();
+</script>
+</body>
+</html>
