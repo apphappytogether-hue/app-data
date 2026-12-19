@@ -1,9 +1,9 @@
 name: 한자콩 시험 일정 갱신
 
+# 어문회 사이트가 해외(GitHub 서버) 접속을 끊어 매일 자동 실행은 껐음.
+# 평소 갱신은 협업 폴더의 8_일정올리기.sh가 한국의 Mac에서 함. 이 파일은 손으로 돌려 볼 때만.
 on:
-  schedule:
-    - cron: "17 21 * * *"   # 매일 06:17 (한국 시간)
-  workflow_dispatch: {}      # Actions 화면에서 바로 돌리기
+  workflow_dispatch: {}
 
 permissions:
   contents: write
@@ -26,7 +26,6 @@ jobs:
           --out hanjakong/exam_schedule.json
           --manual hanjakong/exam_schedule_manual.json
 
-      # fetched_at이 매일 바뀌어 매일 커밋됨 → 60일 무활동으로 예약 실행이 꺼지는 것도 막음
       - name: 바뀐 내용 올리기
         run: |
           git config user.name "github-actions[bot]"
